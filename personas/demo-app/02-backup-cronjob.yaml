@@ -1,0 +1,32 @@
+# Persona "backup": CronJob thật trong cluster, chạy 02:00 UTC+7 (19:00 UTC)
+# hằng ngày, đọc configmaps+secrets trong shop-prod bằng SA backup/backup.
+# Đây là hard negative có chủ ý: đọc secret vào ban đêm (mục 6.1).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-backup
+  namespace: backup
+spec:
+  schedule: "0 19 * * *"   # 19:00 UTC = 02:00 UTC+7
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: backup
+          restartPolicy: OnFailure
+          containers:
+          - name: backup
+            # bitnami/kubectl:1.31 bi go khoi Docker Hub (Bitnami doi catalog,
+            # phat hien 25/11) -> doi sang rancher/kubectl, image nay la
+            # scratch-based (chi co /bin/kubectl, KHONG co sh) nen goi kubectl
+            # truc tiep thay vi qua "sh -c" nhu truoc.
+            image: rancher/kubectl:v1.31.2
+            command:
+            - kubectl
+            - get
+            - configmaps,secrets
+            - -n
+            - shop-prod
+            - -o
+            - name
+            resources: {requests: {cpu: "10m", memory: "32Mi"}, limits: {cpu: "100m", memory: "64Mi"}}

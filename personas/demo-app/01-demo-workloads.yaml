@@ -1,0 +1,125 @@
+# Ứng dụng demo chạy trong shop-dev/shop-prod để controller, kubelet, scheduler
+# sinh nhiễu nền thật (mục 6.1). Có limits để tránh ăn hết RAM 8GB của VPS.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: shop-dev
+  labels: {app: web}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine
+        resources: {requests: {cpu: "10m", memory: "32Mi"}, limits: {cpu: "100m", memory: "64Mi"}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cache
+  namespace: shop-dev
+  labels: {app: cache}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: cache}}
+  template:
+    metadata: {labels: {app: cache}}
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        resources: {requests: {cpu: "10m", memory: "32Mi"}, limits: {cpu: "100m", memory: "64Mi"}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: shop-dev
+  labels: {app: app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: app}}
+  template:
+    metadata: {labels: {app: app}}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-slim
+        command: ["python3", "-m", "http.server", "8080"]
+        resources: {requests: {cpu: "10m", memory: "32Mi"}, limits: {cpu: "100m", memory: "96Mi"}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: shop-prod
+  labels: {app: web}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine
+        resources: {requests: {cpu: "10m", memory: "32Mi"}, limits: {cpu: "100m", memory: "64Mi"}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: shop-prod
+  labels: {app: app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: app}}
+  template:
+    metadata: {labels: {app: app}}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-slim
+        command: ["python3", "-m", "http.server", "8080"]
+        resources: {requests: {cpu: "10m", memory: "32Mi"}, limits: {cpu: "100m", memory: "96Mi"}}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shop-prod-db
+  namespace: shop-prod
+type: Opaque
+stringData:
+  # Giá trị giả, chỉ để persona "backup"/"bob-ops" có secret thật để đọc.
+  # Audit policy chỉ ghi Metadata cho secrets nên giá trị này không vào log.
+  DB_PASSWORD: "lab-demo-not-a-real-secret"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: shop-prod
+data:
+  LOG_LEVEL: "info"
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hourly-report
+  namespace: shop-prod
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: report
+            image: python:3.12-slim
+            command: ["python3", "-c", "print('hourly report ok')"]
+            resources: {requests: {cpu: "10m", memory: "16Mi"}, limits: {cpu: "50m", memory: "32Mi"}}

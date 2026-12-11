@@ -1,0 +1,9 @@
+# dave-intern — chỉ dùng trong giai đoạn TEST (từ 02/12). X.509, onboard muộn,
+# view trong shop-dev. Dùng để đo FPR khi có danh tính mới hợp lệ (mục 6.1).
+# Áp dụng file này đúng lúc onboard — không áp sớm hơn, để carol có cơ hội
+# "duyệt CSR cho người mới" đúng vào thời điểm đó (xem personas/certs/gen-user-cert.sh).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: dave-view, namespace: shop-dev}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view}
+subjects: [{kind: User, name: dave, apiGroup: rbac.authorization.k8s.io}]

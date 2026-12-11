@@ -1,0 +1,5 @@
+.venv-if/
+.claude/
+__pycache__/
+*.pyc
+De_cuong_K8s_IF_Draft.docx

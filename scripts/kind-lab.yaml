@@ -1,0 +1,57 @@
+# kind-lab.yaml — cluster "lab" với audit logging bật sẵn.
+# Ghim phiên bản image node (xem danh sách tag tại
+# https://github.com/kubernetes-sigs/kind/releases) rồi ghi digest thực tế
+# vào /srv/k8s-audit/runs/meta/versions.txt sau khi `kind create cluster`.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: lab
+networking:
+  apiServerAddress: "127.0.0.1"
+  apiServerPort: 6443
+nodes:
+- role: control-plane
+  image: kindest/node:v1.31.2
+  kubeadmConfigPatches:
+  - |
+    kind: ClusterConfiguration
+    apiServer:
+      # Bước 3 của 01-create-kind-cluster.sh nối control-plane vào lab-users
+      # (10.77.0.2) và lab-ext (10.88.0.2) SAU khi cluster đã lên — kubeadm chỉ
+      # tự thêm SAN cho IP nó biết tại lúc bootstrap (172.18.0.x, 10.96.0.1,
+      # 127.0.0.1), nên phải khai báo certSANs cho 2 IP cố định đó ở đây,
+      # không thì mọi kubeconfig trỏ server vào 10.77.0.2/10.88.0.2 sẽ lỗi
+      # x509 "certificate is valid for ... not 10.77.0.2". certSANs ở patch
+      # này THAY THẾ TOÀN BỘ danh sách mặc định của kind (không merge theo
+      # phần tử), nên phải khai lại cả localhost/127.0.0.1 — thiếu thì
+      # admin kubeconfig (trỏ 127.0.0.1:<port> do kind map) sẽ lỗi x509.
+      certSANs:
+      - "localhost"
+      - "127.0.0.1"
+      - "10.77.0.2"
+      - "10.88.0.2"
+      extraArgs:
+        audit-policy-file: /etc/kubernetes/policies/audit-policy.yaml
+        audit-log-path: /var/log/kubernetes/audit/audit.log
+        audit-log-format: json
+        audit-log-maxsize: "50"
+        audit-log-maxbackup: "0"
+        audit-log-maxage: "0"
+      extraVolumes:
+      - name: audit-policies
+        hostPath: /etc/kubernetes/policies
+        mountPath: /etc/kubernetes/policies
+        readOnly: true
+        pathType: DirectoryOrCreate
+      - name: audit-logs
+        hostPath: /var/log/kubernetes/audit
+        mountPath: /var/log/kubernetes/audit
+        readOnly: false
+        pathType: DirectoryOrCreate
+  extraMounts:
+  - hostPath: /srv/k8s-audit/policy
+    containerPath: /etc/kubernetes/policies
+    readOnly: true
+  - hostPath: /srv/k8s-audit/logs
+    containerPath: /var/log/kubernetes/audit
+- role: worker
+- role: worker

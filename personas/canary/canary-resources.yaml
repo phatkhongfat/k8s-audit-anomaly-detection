@@ -1,0 +1,40 @@
+# Canary (mục 5 / tài liệu [5]): danh tính riêng gọi API đều đặn để phát hiện
+# mất log im lặng. Kỳ vọng 12 event/giờ (health-check.sh gọi mỗi 5 phút).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: canary
+  namespace: ops-canary
+data:
+  marker: "alive"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: canary
+  namespace: ops-canary
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: canary-read
+  namespace: ops-canary
+rules:
+- apiGroups: [""]
+  resources: ["configmaps"]
+  resourceNames: ["canary"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: canary-read-binding
+  namespace: ops-canary
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: canary-read
+subjects:
+- kind: ServiceAccount
+  name: canary
+  namespace: ops-canary

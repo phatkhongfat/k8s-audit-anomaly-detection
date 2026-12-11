@@ -1,0 +1,64 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages: ["RequestReceived"]      # Giữ ResponseStarted (cho watch/exec) và ResponseComplete
+rules:
+  # (0) Probe sức khoẻ: không có giá trị bảo mật
+  - level: None
+    nonResourceURLs: ["/healthz*", "/livez*", "/readyz*"]
+
+  # (1) Heartbeat/leader-election: chỉ bỏ khi do danh tính HỆ THỐNG thực hiện
+  - level: None
+    users: ["system:kube-controller-manager", "system:kube-scheduler", "system:apiserver"]
+    verbs: ["get", "update"]
+    resources:
+      - group: "coordination.k8s.io"
+        resources: ["leases"]
+  - level: None
+    userGroups: ["system:nodes"]
+    verbs: ["get", "update", "patch"]
+    resources:
+      - group: "coordination.k8s.io"
+        resources: ["leases"]
+      - group: ""
+        resources: ["nodes/status"]
+
+  # (2) Không bao giờ ghi body của Secret/ConfigMap/TokenReview
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["secrets", "configmaps"]
+      - group: "authentication.k8s.io"
+        resources: ["tokenreviews"]
+
+  # (3) TokenRequest: ghi request (expirationSeconds, audiences), không ghi response vì có chứa token
+  - level: Request
+    resources:
+      - group: ""
+        resources: ["serviceaccounts/token"]
+
+  # (4) Thay đổi RBAC, CSR và duyệt CSR (subresource approval)
+  - level: Request
+    verbs: ["create", "update", "patch", "delete", "deletecollection"]
+    resources:
+      - group: "rbac.authorization.k8s.io"
+      - group: "certificates.k8s.io"
+
+  # (5) Dò quyền: kubectl auth can-i, SelfSubjectAccessReview, SelfSubjectRulesReview
+  - level: Request
+    resources:
+      - group: "authorization.k8s.io"
+
+  # (6) Tạo/sửa workload: cần body để thấy privileged, hostPath, hostPID, hostNetwork…
+  - level: Request
+    verbs: ["create", "update", "patch"]
+    resources:
+      - group: ""
+        resources: ["pods", "pods/ephemeralcontainers"]
+      - group: "apps"
+        resources: ["deployments", "daemonsets", "statefulsets", "replicasets"]
+      - group: "batch"
+        resources: ["jobs", "cronjobs"]
+
+  # (7) Mọi thứ còn lại ghi Metadata: exec/attach/portforward, nodes/proxy, discovery
+  #     (/api, /apis, /version, /openapi), get/list/watch, events…
+  - level: Metadata

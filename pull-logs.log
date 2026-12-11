@@ -1,0 +1,238 @@
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+sha256sum: SHA256SUMS: No such file or directory
+LỖI: có file lệch checksum sau khi kéo về — kiểm tra lại trước khi dùng cho parser.
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 3 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 10 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 12 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 13 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+audit-2026-12-02T18-51-44.550.log.zst: OK
+audit-2026-12-03T08-59-18.643.log.zst: OK
+audit-2026-12-03T23-25-40.940.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 16 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+audit-2026-12-02T18-51-44.550.log.zst: OK
+audit-2026-12-03T08-59-18.643.log.zst: OK
+audit-2026-12-03T23-25-40.940.log.zst: OK
+audit-2026-12-04T13-31-59.550.log.zst: OK
+audit-2026-12-05T04-07-30.528.log.zst: OK
+audit-2026-12-05T18-40-29.492.log.zst: OK
+audit-2026-12-06T09-15-48.471.log.zst: OK
+audit-2026-12-06T23-54-21.451.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+audit-2026-12-02T18-51-44.550.log.zst: OK
+audit-2026-12-03T08-59-18.643.log.zst: OK
+audit-2026-12-03T23-25-40.940.log.zst: OK
+audit-2026-12-04T13-31-59.550.log.zst: OK
+audit-2026-12-05T04-07-30.528.log.zst: OK
+audit-2026-12-05T18-40-29.492.log.zst: OK
+audit-2026-12-06T09-15-48.471.log.zst: OK
+audit-2026-12-06T23-54-21.451.log.zst: OK
+snap-2026-12-07T12-49-55Z.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 22 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+audit-2026-12-02T18-51-44.550.log.zst: OK
+audit-2026-12-03T08-59-18.643.log.zst: OK
+audit-2026-12-03T23-25-40.940.log.zst: OK
+audit-2026-12-04T13-31-59.550.log.zst: OK
+audit-2026-12-05T04-07-30.528.log.zst: OK
+audit-2026-12-05T18-40-29.492.log.zst: OK
+audit-2026-12-06T09-15-48.471.log.zst: OK
+audit-2026-12-06T23-54-21.451.log.zst: OK
+snap-2026-12-07T12-49-55Z.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 22 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+audit-2026-12-02T18-51-44.550.log.zst: OK
+audit-2026-12-03T08-59-18.643.log.zst: OK
+audit-2026-12-03T23-25-40.940.log.zst: OK
+audit-2026-12-04T13-31-59.550.log.zst: OK
+audit-2026-12-05T04-07-30.528.log.zst: OK
+audit-2026-12-05T18-40-29.492.log.zst: OK
+audit-2026-12-06T09-15-48.471.log.zst: OK
+audit-2026-12-06T23-54-21.451.log.zst: OK
+snap-2026-12-07T12-49-55Z.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 22 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset
+Kéo log đã nén từ old-vps:/srv/k8s-audit/archive -> /c/Users/hypew/k8s-audit-archive ...
+Không thấy rsync, dùng scp -r (kéo lại toàn bộ, chậm hơn nhưng vẫn đúng).
+Xác minh SHA256SUMS...
+audit-2026-11-24T22-54-13.546.log.zst: OK
+audit-2026-11-25T12-38-51.663.log.zst: OK
+audit-2026-11-26T03-16-17.801.log.zst: OK
+audit-2026-11-26T17-34-21.871.log.zst: OK
+audit-2026-11-27T08-07-30.375.log.zst: OK
+audit-2026-11-27T22-35-32.631.log.zst: OK
+audit-2026-11-28T13-16-10.115.log.zst: OK
+audit-2026-11-29T03-54-58.024.log.zst: OK
+audit-2026-11-29T18-38-48.158.log.zst: OK
+audit-2026-11-30T08-58-12.398.log.zst: OK
+audit-2026-11-30T23-26-18.096.log.zst: OK
+audit-2026-12-01T13-57-09.990.log.zst: OK
+audit-2026-12-02T04-33-47.541.log.zst: OK
+audit-2026-12-02T18-51-44.550.log.zst: OK
+audit-2026-12-03T08-59-18.643.log.zst: OK
+audit-2026-12-03T23-25-40.940.log.zst: OK
+audit-2026-12-04T13-31-59.550.log.zst: OK
+audit-2026-12-05T04-07-30.528.log.zst: OK
+audit-2026-12-05T18-40-29.492.log.zst: OK
+audit-2026-12-06T09-15-48.471.log.zst: OK
+audit-2026-12-06T23-54-21.451.log.zst: OK
+snap-2026-12-07T12-49-55Z.log.zst: OK
+Kéo run-manifest từ old-vps:/srv/k8s-audit/runs/meta -> /c/Users/hypew/k8s-audit-runs-meta ...
+Xong. 22 file .zst tại /c/Users/hypew/k8s-audit-archive (đã xác minh checksum).
+Bước tiếp theo: parser/parse_audit.py /c/Users/hypew/k8s-audit-archive -o events.parquet
+        rồi:    parser/label_events.py events.parquet --meta-dir /c/Users/hypew/k8s-audit-runs-meta --out-dir ./dataset

@@ -1,0 +1,62 @@
+# bob-ops — X.509 CN=bob, O=ops. admin trong shop-prod và monitoring; get nodes cluster-wide.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: bob-admin, namespace: shop-prod}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: admin}
+subjects: [{kind: User, name: bob, apiGroup: rbac.authorization.k8s.io}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: bob-admin, namespace: monitoring}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: admin}
+subjects: [{kind: User, name: bob, apiGroup: rbac.authorization.k8s.io}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: bob-get-nodes}
+rules:
+- apiGroups: [""]
+  resources: ["nodes"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: bob-get-nodes-binding}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: bob-get-nodes}
+subjects: [{kind: User, name: bob, apiGroup: rbac.authorization.k8s.io}]
+---
+# S5 (mục 7.1): lỗ hổng CHỦ Ý để cert "bị đánh cắp" của bob tạo được
+# ClusterRole/ClusterRoleBinding cluster-admin cho một SA mới + lấy token
+# (persistence) — bản thân quyền create clusterrolebindings cluster-scoped
+# LÀ một đường leo quyền, đây không phải RBAC "đúng" cho ops thật mà là
+# kịch bản tấn công thành công theo đúng mục 7.1 (quyết định người dùng).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: bob-rbac-persistence}
+rules:
+- apiGroups: ["rbac.authorization.k8s.io"]
+  resources: ["clusterroles", "clusterrolebindings"]
+  verbs: ["get", "list", "create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: bob-rbac-persistence-binding}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: bob-rbac-persistence}
+subjects: [{kind: User, name: bob, apiGroup: rbac.authorization.k8s.io}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: bob-gitops-sa, namespace: gitops}
+rules:
+- apiGroups: [""]
+  resources: ["serviceaccounts"]
+  verbs: ["create", "delete"]
+- apiGroups: [""]
+  resources: ["serviceaccounts/token"]
+  verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: bob-gitops-sa-binding, namespace: gitops}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: bob-gitops-sa}
+subjects: [{kind: User, name: bob, apiGroup: rbac.authorization.k8s.io}]

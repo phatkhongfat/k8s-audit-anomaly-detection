@@ -1,0 +1,36 @@
+# ci-deployer-escalation.yaml — mở nới RBAC CÓ CHỌN LỌC cho ci-deployer
+# (quyết định Q1: "Thêm đúng các quyền cần để mỗi kịch bản THÀNH CÔNG tới
+# bước mà thiết kế mô tả ... nhưng vẫn chặn bước leo quyền cuối").
+#
+# Đủ cho: S2 (list secrets, tạo serviceaccounts/token), S3 (đã có pods/exec
+# trong ci-deployer-role ở service-accounts.yaml), S4 (tạo daemonset),
+# S5-bước-đầu (get/create CSR — KHÔNG có "approve", xem ràng buộc Q1 cứng:
+# ci-deployer KHÔNG BAO GIỜ được cấp certificatesigningrequests/approval).
+#
+# PHÁT HIỆN 2026-11-24: role này trước đó chỉ tồn tại trong live cluster
+# state (áp bằng kubectl apply thủ công lúc cấu hình Q1), KHÔNG có file trên
+# đĩa -> rebuild-from-scratch sẽ làm MẤT quyền này mà không ai biết, phá
+# ngầm kịch bản S2/S4/S5. File này khắc phục gap đó; đã thêm vào
+# deploy-personas.sh bước 2 để mọi lần rebuild đều tự áp lại.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: ci-deployer-escalation-role}
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["get", "list"]
+- apiGroups: [""]
+  resources: ["serviceaccounts/token"]
+  verbs: ["create"]
+- apiGroups: ["certificates.k8s.io"]
+  resources: ["certificatesigningrequests"]
+  verbs: ["get", "create", "delete"]
+- apiGroups: ["apps"]
+  resources: ["daemonsets"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: ci-deployer-escalation-binding}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: ci-deployer-escalation-role}
+subjects: [{kind: ServiceAccount, name: ci-deployer, namespace: ci}]

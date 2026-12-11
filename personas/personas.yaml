@@ -1,0 +1,86 @@
+# Cấu hình persona cho run_persona.py (mục 6.1 của phuong_an_thu_log.md).
+# intensity_profile: "office-hours" => λ(t) theo giờ UTC+7:
+#   08:30-12:00, 13:30-18:00 ngày thường: cao (base_per_hour)
+#   trưa/tối ngày thường: thấp (base_per_hour * midday_factor)
+#   đêm (00:00-08:30, 18:00-24:00) và cuối tuần: rất thấp (base_per_hour * night_factor)
+# "fixed" => chạy đều đặn mỗi interval_seconds, không phụ thuộc giờ (bot 24/7).
+
+personas:
+  alice-dev:
+    kubeconfig: /srv/k8s-audit/kc/alice
+    namespace_default: shop-dev
+    intensity_profile: office-hours
+    base_per_hour: 8
+    midday_factor: 0.4
+    night_factor: 0.07
+    actions:
+      - {name: get_pods,        weight: 30, args: {ns: shop-dev}}
+      - {name: list_pods,       weight: 15, args: {ns: shop-dev}}
+      - {name: get_logs,        weight: 15, args: {ns: shop-dev, deployment: app}}
+      - {name: apply_deploy,    weight: 10, args: {ns: shop-dev, deployment: app}}
+      - {name: rollout_restart, weight: 10, args: {ns: shop-dev, deployment: app}}
+      - {name: port_forward,    weight: 10, args: {ns: shop-dev, deployment: web, port: "8080:80"}}
+      - {name: get_pods,        weight: 10, args: {ns: shop-prod}}
+    hard_negatives:
+      - {name: exec_debug, probability_per_day: 2, args: {ns: shop-dev, deployment: app, cmd: "ls /app && env && cat /app/config 2>/dev/null || true"}}
+
+  bob-ops:
+    kubeconfig: /srv/k8s-audit/kc/bob
+    namespace_default: shop-prod
+    intensity_profile: office-hours
+    base_per_hour: 6
+    midday_factor: 0.4
+    night_factor: 0.07
+    actions:
+      - {name: scale,       weight: 15, args: {ns: shop-prod, deployment: app, replicas_choice: [1, 2]}}
+      - {name: rollout_restart, weight: 15, args: {ns: shop-prod, deployment: app}}
+      - {name: get_events,  weight: 25, args: {ns: shop-prod}}
+      - {name: top_pods,    weight: 15, args: {ns: shop-prod}}
+      - {name: get_nodes,   weight: 10, args: {}}
+      - {name: get_pods,    weight: 20, args: {ns: monitoring}}
+    hard_negatives:
+      - {name: get_secret,  probability_per_day: 1.5, args: {ns: shop-prod, secret: shop-prod-db}}
+      - {name: exec_redis,  probability_per_day: 1,   args: {ns: shop-dev, deployment: cache, cmd: "redis-cli PING"}}
+
+  carol-sre:
+    kubeconfig: /srv/k8s-audit/kc/carol
+    namespace_default: ""
+    intensity_profile: office-hours
+    base_per_hour: 5
+    midday_factor: 0.5
+    night_factor: 0.05
+    actions:
+      - {name: auth_can_i_list, weight: 35, args: {ns: shop-dev}}
+      - {name: get_rbac,        weight: 35, args: {ns: shop-prod}}
+      - {name: get_version_raw, weight: 30, args: {}}
+    hard_negatives:
+      - {name: create_rolebinding, probability_per_day: 0.3, args: {ns: shop-dev, user: "new-contractor", role: view}}
+      - {name: approve_csr,        probability_per_day: 0.2, args: {}}
+
+  ci-deployer:
+    kubeconfig: /srv/k8s-audit/kc/ci-deployer
+    namespace_default: shop-dev
+    intensity_profile: office-hours
+    base_per_hour: 4
+    midday_factor: 0.6
+    night_factor: 0.05
+    actions:
+      - {name: apply_deploy, weight: 70, args: {ns: shop-dev, deployment: app}}
+      - {name: apply_deploy, weight: 30, args: {ns: shop-prod, deployment: app}}
+    hard_negatives:
+      - {name: create_migration_job, probability_per_day: 0.5, args: {ns: shop-prod}}
+
+  dave-intern:
+    kubeconfig: /srv/k8s-audit/kc/dave
+    namespace_default: shop-dev
+    intensity_profile: office-hours
+    base_per_hour: 6
+    midday_factor: 0.4
+    night_factor: 0.07
+    # onboard 02/12 — chỉ bật container này từ ngày đó (xem personas/deploy-personas.sh).
+    actions:
+      - {name: get_pods,  weight: 40, args: {ns: shop-dev}}
+      - {name: list_pods, weight: 20, args: {ns: shop-dev}}
+      - {name: get_logs,  weight: 20, args: {ns: shop-dev, deployment: app}}
+      - {name: get_pods,  weight: 20, args: {ns: shop-prod}}   # không có quyền -> 403 có chủ ý, đo FPR khi drift
+    hard_negatives: []
