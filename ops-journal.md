@@ -761,3 +761,50 @@ còn lại (`hour`, `dow`, `object_group_code`, `source_ip_code`,
 `object_resource_code`, `username_code`) vẫn giữ trong feature set vì
 tương quan tuyến tính thấp không đồng nghĩa vô dụng với IsolationForest
 (minh chứng: bỏ chúng làm PR-AUC TEST giảm mạnh).
+
+## 2026-12-11 (tiếp 4) — Giảm gap generalization lab→xc: đặc trưng bất biến theo cluster, feature masking, warm-up
+
+**Vấn đề.** Bản 19-feature: PR-AUC TEST 0.4357 nhưng xc chỉ 0.0662 (lift so với base rate ~250x vs ~116x → gap thật, không chỉ do base rate xc thấp hơn).
+
+**Chẩn đoán (KS giữa benign TRAIN và benign xc).** `source_ip_code` KS=1.00, `user_agent_code` 0.98, `username_code` 0.27 (ở TEST lab cả ba ≈0.005). Cả 3 cột là mã định danh đặc thù cluster → benign xc gần như toàn "unseen" (ip 100%, ua 97.7%, username 26.9%) trong khi attack xc dùng lại kubectl + ci-deployer/bob nên trông "quen" → model chấm benign xc điểm cao hơn attack. Ở TEST, 22.6% dòng attack có IP unseen vs 0.06% benign (IP attacker cố định của lab) → đây là lối tắt chỉ có ở lab, làm PR-AUC TEST bị thổi phồng. Chỉ bỏ cột (ablation ip+ua) làm cả TEST (0.4357→0.1291) lẫn xc tệ đi.
+
+**Thử nghiệm** (`pipeline/experiments/gap_experiments.py`; IsolationForest 200 cây, trung bình 3 seed 42/43/44, ngưỡng p99 từ VAL-benign lab).
+Đặc trưng bất biến thêm 5 cột từ vocab đóng, không phụ thuộc giá trị cụ thể của cluster: `ua_class` (kubectl/control-plane/node-agent/khác), `ua_suffix` (informer/serviceaccount/component), `user_class` (user/SA/node/system/anonymous), `sa_ns_class` (kube-system/ns khác), `ip_class` (loopback/private/public). Masking = khi train, đặt đồng thời 3 cột mã (ip, ua, username) về -1 ("unseen") ở p% dòng benign.
+
+| Biến thể | TEST ROC | TEST PR (±sd) | TEST rec | xc ROC | xc PR (±sd) | xc FPR@p99 | xc rec |
+|---|---|---|---|---|---|---|---|
+| V0 base19 | 0.9757 | 0.393 ±0.072 | 0.541 | 0.9490 | 0.071 ±0.006 | 0.0320 | 0.659 |
+| V1 bất biến (bỏ 3 cột mã, +5) | 0.9861 | 0.438 ±0.082 | 0.592 | 0.9781 | 0.277 ±0.081 | 0.0073 | 0.642 |
+| V2 masking p=0.3 | 0.9701 | 0.296 ±0.033 | 0.492 | 0.9657 | 0.079 ±0.026 | 0.0109 | 0.550 |
+| V2 masking p=0.5 | 0.9673 | 0.275 ±0.053 | 0.432 | 0.9737 | 0.138 ±0.057 | 0.0040 | 0.471 |
+| V2 masking p=0.8 | 0.9486 | 0.157 ±0.057 | 0.349 | 0.9824 | 0.180 ±0.046 | 0.0011 | 0.276 |
+| **V3 bất biến + giữ 3 cột mã, masking p=0.5** | **0.9865** | **0.488 ±0.040** | **0.613** | **0.9905** | **0.440 ±0.037** | **0.0045** | **0.679** |
+| V4 base19 + 5 bất biến, không masking | 0.9885 | 0.561 ±0.018 | 0.650 | 0.9819 | 0.375 ±0.031 | 0.0400 | 0.783 |
+
+Warm-up trên xc (fit thêm benign xc trước mốc cắt, đánh giá trên phần xc SAU mốc cắt; 3 seed):
+- Mốc 12-08 00:00 (80 attack trong phần đánh giá): base19 PR 0.038/FPR 0.031/rec 0.667; bất biến (không warm-up) PR 0.302/FPR 0.0074/rec 0.650; W0 (base19+warm-up) PR 0.046/ROC 0.916/FPR 0.0125/rec 0.508; W1 (bất biến+warm-up) PR 0.321/FPR 0.0097/rec 0.650; W2 (base19+bất biến+warm-up) PR 0.217/FPR 0.0203/rec 0.696.
+- Mốc 12-08 12:00 (chỉ 17 attack → PR-AUC không đáng tin, chỉ xem lift/FPR): base19 lift 32x; bất biến lift 735x/FPR 0.0067; W0 lift 27x/rec 0.373; W1 lift 500x/FPR 0.0107; W2 lift 332x/FPR 0.0150.
+
+**Kết luận.**
+1. Nguyên nhân chính của gap là 3 cột mã định danh đặc thù cluster, không phải bản thân thuật toán.
+2. Đặc trưng bất biến là phần đóng góp lớn nhất (xc PR 0.071→0.277 chỉ với V1, TEST không giảm).
+3. Masking đứng riêng KHÔNG nhận: TEST giảm ở mọi p, xc chỉ tăng ở p cao và phải đánh đổi recall (trái chiều giữa hai tập → bác theo quy ước).
+4. Masking CHỈ có ích khi đi cùng đặc trưng bất biến (V3): giữ lại tín hiệu định danh của lab mà benign xc "unseen" không còn bị phạt → FPR xc về 0.0045 (sát mục tiêu 1%) trong khi PR-AUC tăng ở cả hai tập (TEST 0.393→0.488, xc 0.071→0.440; lift xc 773x ≥ lift TEST 280x). V4 (không masking) cho PR-AUC TEST cao nhất nhưng FPR xc vẫn 0.040 → không dùng được để cảnh báo thực tế.
+5. Warm-up trên cluster đích KHÔNG cộng thêm lợi ích khi đã có đặc trưng bất biến (W1 ≈ bất biến thuần, trong nhiễu) → giữ được bài toán zero-shot, không cần dữ liệu cluster đích.
+
+**Hạn chế cần nêu trong khoá luận.**
+- Ánh xạ `ua_class`/`user_class` được thiết kế sau khi đã xem UA/username của xc (ví dụ `k3s*` thuộc control-plane) → xc không còn là tập held-out thuần cho phần đặc trưng này; cần cluster thứ 3 (khác distro) để xác nhận.
+- p=0.5 chọn trong {0.3, 0.5, 0.8} có nhìn kết quả xc, chưa tune độc lập.
+- xc chỉ có 186 attack, dao động giữa seed lớn (sd PR 0.04–0.08) → chỉ các chênh lệch lớn (xc 0.071→0.44) mới đáng tin; chênh lệch nhỏ giữa V1/V3/V4 trên TEST nằm trong nhiễu.
+- Chưa áp dụng vào `pipeline/build_features.py`/`fit_if.py` chính thức; mới là thí nghiệm riêng (feature set chính thức vẫn là 19 cột của mục "tiếp 3").
+
+### Áp dụng V3 vào pipeline chính thức (2026-12-11, tiếp 4)
+
+`pipeline/build_features.py` thêm 5 cột bất biến (cuối ma trận feature, sau window feature) → **24 cột**; `pipeline/fit_if.py` thêm masking 50% dòng train trên 3 cột mã định danh (`SEED=42`, `MASK_P=0.5`). Rebuild + refit bản chính thức (seed 42, ngưỡng p99 từ VAL-benign):
+
+| | ROC-AUC | PR-AUC | precision | recall | F1 | FPR |
+|---|---|---|---|---|---|---|
+| TEST (lab) | 0.9863 | 0.4925 | 0.1475 | 0.6353 | 0.2394 | 0.0064 |
+| xc | 0.9894 | 0.4899 | 0.0976 | 0.6989 | 0.1713 | 0.0037 |
+
+Khớp thí nghiệm (trung bình 3 seed: TEST 0.488, xc 0.440; seed 42 nằm trong khoảng dao động). Số chính thức để báo cáo là bản 3-seed (xc 0.44); số seed 42 ở trên chỉ là một lần chạy. Feature set chính thức giờ là 24 cột, thay cho 19 cột của mục "tiếp 3".

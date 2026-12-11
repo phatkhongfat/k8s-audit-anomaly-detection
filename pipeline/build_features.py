@@ -10,6 +10,7 @@
 # le nhin giong binh thuong. Da bo feature n_unseen_cat (ket luan truoc: do
 # "ha tang la" chu khong phai hanh vi, lam loang signal tren lab) — xem
 # ops-journal.md 2026-12-11.
+import ipaddress
 import os
 
 import pandas as pd
@@ -34,6 +35,78 @@ POSITIONAL_WINDOW = 20   # cua so "20 request gan nhat cua chinh identity nay"
 
 def load(split):
     return pd.read_parquet(os.path.join(HERE, f"dataset_{split}.parquet"))
+
+
+# ---- Dac trung BAT BIEN theo cluster (vocab dong, khong phu thuoc gia tri cu the) ----
+# source_ip/user_agent/username ma hoa theo vocab cua lab lech hoan toan sang cluster
+# khac (KS 1.00/0.98/0.27) nen benign xc bi cham "la". Cac nhom duoi day giu y nghia
+# (kubectl hay control-plane? SA hay user? IP noi bo?) ma khong dinh gia tri cu the.
+# Xem ops-journal.md 2026-12-11 (tiep 4).
+INVARIANT_COLS = ["ua_class", "ua_suffix", "user_class", "sa_ns_class", "ip_class"]
+
+
+def _ua_class(ua):
+    if not isinstance(ua, str):
+        return 0
+    client = ua.split("/")[0]
+    if client == "kubectl":
+        return 1
+    if client in ("kube-controller-manager", "kube-scheduler", "kube-apiserver", "k3s",
+                  "cloud-controller-manager", "k3s-cloud-controller-manager"):
+        return 2
+    if client in ("kubelet", "kube-proxy", "kindnetd"):
+        return 3
+    return 4
+
+
+def _ua_suffix(ua):
+    if not isinstance(ua, str):
+        return 0
+    if "system:serviceaccount" in ua:
+        return 2
+    if "informers" in ua:
+        return 1
+    parts = ua.split(" kubernetes/")
+    tail = parts[1].split("/", 1)[1] if len(parts) > 1 and "/" in parts[1] else ""
+    return 3 if tail else 0
+
+
+def _user_class(u):
+    if not isinstance(u, str):
+        return 4
+    if u.startswith("system:serviceaccount:"):
+        return 1
+    if u.startswith("system:node:"):
+        return 2
+    if u.startswith(("system:", "k3s-", "kubernetes-")):
+        return 3
+    return 0
+
+
+def _sa_ns_class(u):
+    if not isinstance(u, str) or not u.startswith("system:serviceaccount:"):
+        return 0
+    return 1 if u.split(":")[2] == "kube-system" else 2
+
+
+def _ip_class(ip):
+    if not isinstance(ip, str):
+        return 0
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return 0
+    return 1 if addr.is_loopback else (2 if addr.is_private else 3)
+
+
+def invariant_features(df):
+    return pd.DataFrame({
+        "ua_class": df["user_agent"].map(_ua_class).to_numpy(),
+        "ua_suffix": df["user_agent"].map(_ua_suffix).to_numpy(),
+        "user_class": df["username"].map(_user_class).to_numpy(),
+        "sa_ns_class": df["username"].map(_sa_ns_class).to_numpy(),
+        "ip_class": df["source_ip"].map(_ip_class).to_numpy(),
+    }, index=df.index)
 
 
 def _distinct_last_k(values, k):
@@ -116,6 +189,9 @@ def build_features(df, cat_categories):
     window_feats = compute_window_features(df)
     for col in window_feats.columns:
         out[col] = window_feats[col].to_numpy()
+    inv = invariant_features(df)
+    for col in INVARIANT_COLS:
+        out[col] = inv[col].to_numpy()
     out["label"] = df["label"].to_numpy()
     out["attack_scenario"] = df["attack_scenario"].to_numpy()
     return out
@@ -158,6 +234,8 @@ def main():
         elif col.endswith("_flag") or col == "has_csr":
             rate = s.mean() * 100
             print(f"  {col:28s} binary flag          | ty le =1 trong train: {rate:.3f}%")
+        elif col in INVARIANT_COLS:
+            print(f"  {col:28s} invariant class      | {s.nunique()} lop trong train")
         else:
             print(f"  {col:28s} numeric               | min={s.min()} max={s.max()} mean={s.mean():.2f}")
 

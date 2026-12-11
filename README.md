@@ -164,7 +164,7 @@ cd pipeline
 ../.venv-if/Scripts/python.exe parse_audit.py ~/k8s-audit-archive -o events_lab.parquet       # (dùng chung parser/parse_audit.py)
 ../.venv-if/Scripts/python.exe parse_audit.py ~/k8s-audit-archive-k3d -o events_xc.parquet
 ../.venv-if/Scripts/python.exe label_and_split.py   # -> dataset_{train,val,test,xc}.parquet
-../.venv-if/Scripts/python.exe build_features.py    # -> features_{train,val,test,xc}.parquet (19 cột, có feature hành vi theo window)
+../.venv-if/Scripts/python.exe build_features.py    # -> features_{train,val,test,xc}.parquet (24 cột: feature hành vi theo window + đặc trưng bất biến theo cluster)
 ../.venv-if/Scripts/python.exe fit_if.py             # fit trên TRAIN-benign, ngưỡng từ VAL, báo cáo AUC/recall/FPR trên TEST và xc
 ```
 
@@ -181,14 +181,27 @@ s1-api-discovery) mà từng request riêng lẻ nhìn giống bình thường.
 nhau trên toàn bộ dữ liệu) đã được hợp nhất thành 1 cột
 `pod_security_risk_flag` (OR logic); một bug groupby bỏ sót 23 dòng
 `username=None` ở xc (khiến window feature của chúng bị NaN) cũng đã
-được sửa. Feature set hiện tại: 22 → **19 cột**.
+được sửa (22 → 19 cột). Một ablation rút gọn xuống 13 cột theo tương quan
+với nhãn đã được thử nhưng **không áp dụng** (PR-AUC giảm mạnh trên TEST) —
+xem ops-journal mục "tiếp 3".
 
-Kết quả chính thức (bản 19-feature, bugfix + hợp nhất pod_* — xem
-[`ops-journal.md`](ops-journal.md) mục 2026-12-11 "tiếp 3"; đã thay cho
-bản 22-feature, bản 17-feature lúc đầu, và bản thử `n_unseen_cat`). Một
-ablation rút gọn thêm xuống 13 cột theo tương quan với nhãn đã được thử
-nhưng **không áp dụng** vì PR-AUC giảm mạnh trên TEST (lab) dù cải thiện
-trên xc — xem chi tiết trong ops-journal.
+**Giảm gap generalization lab → xc (cấu hình hiện tại, 24 cột).** Ba cột mã
+định danh `source_ip_code`/`user_agent_code`/`username_code` lệch hoàn toàn
+giữa các cluster (KS 1.00/0.98/0.27), khiến benign xc bị chấm "lạ". Cấu hình
+chính thức hiện tại:
+- thêm 5 **đặc trưng bất biến theo cluster** (`ua_class`, `ua_suffix`,
+  `user_class`, `sa_ns_class`, `ip_class` — vocab đóng, không phụ thuộc giá
+  trị cụ thể của cluster) → 19 + 5 = **24 cột**;
+- **feature masking** trong `fit_if.py`: khi train, đặt đồng thời 3 cột mã
+  định danh về "unseen" (-1) ở 50% dòng benign (val/test/xc không bị che).
+
+Kết quả (seed 42, ngưỡng p99): TEST PR-AUC 0.4925 / xc PR-AUC 0.4899 (so với
+bản 19 cột: 0.4357 / 0.0662); xc FPR 0.0037, recall 0.699. Trung bình 3 seed
+trong thí nghiệm: TEST 0.488, xc 0.440. Chi tiết, các biến thể đã bác (masking
+đứng riêng, warm-up) và các hạn chế (ánh xạ UA/user thiết kế sau khi đã xem
+xc, xc chỉ 186 attack nên dao động lớn) xem [`ops-journal.md`](ops-journal.md)
+mục 2026-12-11 "tiếp 4"; script thí nghiệm ở
+`pipeline/experiments/gap_experiments.py`.
 
 ## 10. Checklist bảo trì (ngày tháng quan trọng)
 

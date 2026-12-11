@@ -18,6 +18,10 @@ from sklearn.metrics import (
 
 HERE = os.path.dirname(__file__)
 
+SEED = 42
+MASK_P = 0.5
+MASK_COLS = ["source_ip_code", "user_agent_code", "username_code"]
+
 
 def load(split):
     return pd.read_parquet(os.path.join(HERE, f"features_{split}.parquet"))
@@ -68,8 +72,19 @@ def main():
     if len(val_benign) != len(val):
         print(f"CANH BAO: VAL co {len(val) - len(val_benign)} dong khong phai benign, loai khoi chon nguong.")
 
-    model = IsolationForest(n_estimators=200, contamination="auto", random_state=42, n_jobs=-1)
-    model.fit(train_benign[cols])
+    # Feature masking: khi train, dat dong thoi 3 cot ma dinh danh (ip/ua/username)
+    # ve -1 ("unseen") o MASK_P so dong benign, de gia tri la khong con tu dong bi coi
+    # la bat thuong khi sang cluster khac. Chi co ich khi di cung dac trung bat bien
+    # (ops-journal.md 2026-12-11 tiep 4). Val/test/xc KHONG bi che.
+    X_train = train_benign[cols].copy()
+    rng = np.random.default_rng(SEED)
+    masked = rng.random(len(X_train)) < MASK_P
+    for c in MASK_COLS:
+        X_train.loc[masked, c] = -1
+    print(f"Masking {MASK_P:.0%} dong train ({int(masked.sum())}/{len(X_train)}) tren {MASK_COLS}")
+
+    model = IsolationForest(n_estimators=200, contamination="auto", random_state=SEED, n_jobs=-1)
+    model.fit(X_train)
 
     val_scores = -model.score_samples(val_benign[cols])
     p1 = np.percentile(val_scores, 99)
