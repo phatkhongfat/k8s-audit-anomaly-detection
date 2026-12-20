@@ -97,7 +97,7 @@
 
 ### 2.2.1. Kiến trúc tổng thể
 
-Sơ đồ hạ tầng thu thập (tái sử dụng nguyên văn từ `phuong_an_thu_log.md:62-76`):
+Sơ đồ hạ tầng thu thập (dựng lại từ mô tả gốc ở `phuong_an_thu_log.md:62-76`). Các thành phần theo thứ tự luồng dữ liệu: (1) persona benign gọi API từ mạng `lab-users`; (2) container tấn công gọi API từ mạng `lab-ext`; (3) apiserver ghi `audit.log` vào `/srv/k8s-audit/`; (4) cron trên VPS nén + sha256 (1h), health/metrics (5'), canary (5'); (5) laptop kéo dữ liệu qua SSH (scp/rsync hằng ngày, tunnel 6443 để quản trị); (6) `parser/parse_audit.py`; (7) `pipeline/label_and_split.py`; (8) `pipeline/build_features.py`; (9) `pipeline/fit_if.py`; (10) `pipeline/experiments/window_alert_eval.py`.
 
 ```
 ┌──────────────────────────── VPS Ubuntu (8 GB) ─────────────────────────────┐
