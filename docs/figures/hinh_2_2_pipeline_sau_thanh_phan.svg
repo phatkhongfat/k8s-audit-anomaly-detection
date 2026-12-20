@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1220" viewBox="0 0 1000 1220" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#64748b"/></marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+  </defs>
+  <rect width="1000" height="1220" fill="#ffffff"/>
+
+  <!-- 1 -->
+  <g filter="url(#shadow)"><rect x="50" y="45" width="900" height="155" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/></g>
+  <circle cx="95" cy="95" r="19" fill="#0f766e"/>
+  <text x="95" y="102" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="130" y="103" font-size="24" font-weight="bold" fill="#0f172a">Thu thập &amp; lưu trữ</text>
+  <text x="130" y="140" font-size="19" fill="#334155">audit.log → nén .zst + SHA256</text>
+  <text x="130" y="170" font-size="19" fill="#334155">health: lỗi audit, RAM, đĩa, canary, node</text>
+
+  <line x1="500" y1="200" x2="500" y2="222" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 2 -->
+  <g filter="url(#shadow)"><rect x="50" y="228" width="900" height="155" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/></g>
+  <circle cx="95" cy="278" r="19" fill="#1d4ed8"/>
+  <text x="95" y="285" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="130" y="286" font-size="24" font-weight="bold" fill="#0f172a">Chuẩn hóa bản ghi</text>
+  <text x="130" y="323" font-size="19" fill="#334155">dedup auditID → ưu tiên ResponseComplete</text>
+  <text x="130" y="353" font-size="19" fill="#334155">chọn stage, mốc thời gian, làm phẳng trường</text>
+
+  <line x1="500" y1="383" x2="500" y2="405" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 3 -->
+  <g filter="url(#shadow)"><rect x="50" y="411" width="900" height="155" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/></g>
+  <circle cx="95" cy="461" r="19" fill="#b45309"/>
+  <text x="95" y="468" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="130" y="469" font-size="24" font-weight="bold" fill="#0f172a">Gán nhãn &amp; chia tập</text>
+  <text x="130" y="506" font-size="19" fill="#334155">run-manifest → attack · attack_derived · benign</text>
+  <text x="130" y="536" font-size="19" fill="#334155">cắt tuần tự: train · val · test · xc</text>
+
+  <line x1="500" y1="566" x2="500" y2="588" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 4 -->
+  <g filter="url(#shadow)"><rect x="50" y="594" width="900" height="155" rx="14" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/></g>
+  <circle cx="95" cy="644" r="19" fill="#6d28d9"/>
+  <text x="95" y="651" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="130" y="652" font-size="24" font-weight="bold" fill="#0f172a">Trích xuất đặc trưng</text>
+  <text x="130" y="689" font-size="19" fill="#334155">vocab học từ TRAIN → mã hóa categorical</text>
+  <text x="130" y="719" font-size="19" fill="#334155">cờ hành vi + RBAC + cửa sổ actor nhân-quả</text>
+
+  <line x1="500" y1="749" x2="500" y2="771" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 5 -->
+  <g filter="url(#shadow)"><rect x="50" y="777" width="900" height="155" rx="14" fill="#ffffff" stroke="#047857" stroke-width="2.5"/></g>
+  <circle cx="95" cy="827" r="19" fill="#047857"/>
+  <text x="95" y="834" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="130" y="835" font-size="24" font-weight="bold" fill="#0f172a">Mô hình &amp; ngưỡng</text>
+  <text x="130" y="872" font-size="19" fill="#334155">fit chỉ TRAIN-benign; masking 3 cột định danh</text>
+  <text x="130" y="902" font-size="19" fill="#334155">ngưỡng p99 / p95 từ VAL-benign</text>
+
+  <line x1="500" y1="932" x2="500" y2="954" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 6 -->
+  <g filter="url(#shadow)"><rect x="50" y="960" width="900" height="155" rx="14" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/></g>
+  <circle cx="95" cy="1010" r="19" fill="#be123c"/>
+  <text x="95" y="1017" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="130" y="1018" font-size="24" font-weight="bold" fill="#0f172a">Tổng hợp &amp; đánh giá</text>
+  <text x="130" y="1055" font-size="19" fill="#334155">cửa sổ actor 5 phút · theo lần chạy tấn công</text>
+  <text x="130" y="1085" font-size="19" fill="#334155">PR-AUC · recall · FPR · tách theo kịch bản</text>
+
+  <text x="50" y="1170" font-size="17" fill="#64748b">Hình 2.2. Sáu thành phần chức năng của pipeline giám sát audit log.</text>
+</svg>
