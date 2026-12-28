@@ -1,0 +1,282 @@
+{
+ "test|IF goc|p99": {
+  "event": {
+   "roc": 0.9863104520263606,
+   "pr": 0.4925390955499666,
+   "recall": 0.6353383458646616,
+   "fpr": 0.0064134755194948
+  },
+  "win_event_thr": {
+   "recall": 0.8648648648648649,
+   "fpr": 0.040938146268095506,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.8108108108108109,
+   "fpr": 0.0036191013348373753,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_win_thr": 0.967741935483871,
+  "thr_event": 0.6646719783334794,
+  "thr_win": 0.6838456772882935
+ },
+ "test|IF goc|p95": {
+  "event": {
+   "roc": 0.9863104520263606,
+   "pr": 0.4925390955499666,
+   "recall": 0.8439849624060151,
+   "fpr": 0.03837582178809273
+  },
+  "win_event_thr": {
+   "recall": 1.0,
+   "fpr": 0.24619289340101522,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.8648648648648649,
+   "fpr": 0.04239518706523783,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_win_thr": 1.0,
+  "thr_event": 0.624293384600422,
+  "thr_win": 0.6641901552965945
+ },
+ "test|overlap": {
+  "both": 191,
+  "if_only": 147,
+  "rule_only": 11,
+  "neither": 183,
+  "by_scn": {
+   "s1-api-discovery": {
+    "if_only": 4,
+    "rule_only": 2,
+    "both": 46,
+    "neither": 50
+   },
+   "s2-credential-access": {
+    "if_only": 55,
+    "rule_only": 0,
+    "both": 28,
+    "neither": 29
+   },
+   "s3-exec-container": {
+    "if_only": 3,
+    "rule_only": 0,
+    "both": 78,
+    "neither": 15
+   },
+   "s4-privileged-daemonset": {
+    "if_only": 27,
+    "rule_only": 0,
+    "both": 24,
+    "neither": 51
+   },
+   "s5-valid-account-abuse": {
+    "if_only": 58,
+    "rule_only": 9,
+    "both": 15,
+    "neither": 38
+   }
+  }
+ },
+ "test|IF + dac trung|p99": {
+  "event": {
+   "roc": 0.9805459817705987,
+   "pr": 0.24115798000723243,
+   "recall": 0.34022556390977443,
+   "fpr": 0.007398144227707921
+  },
+  "win_event_thr": {
+   "recall": 0.8378378378378378,
+   "fpr": 0.07529610829103214,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_event_thr": 0.967741935483871,
+  "win_win_thr": {
+   "recall": 0.5405405405405406,
+   "fpr": 0.0040891144952058655,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_win_thr": 0.6129032258064516,
+  "thr_event": 0.6793471964227835,
+  "thr_win": 0.7089609382569702
+ },
+ "test|IF + dac trung|p95": {
+  "event": {
+   "roc": 0.9805459817705987,
+   "pr": 0.24115798000723243,
+   "recall": 0.8421052631578947,
+   "fpr": 0.039751075750563726
+  },
+  "win_event_thr": {
+   "recall": 1.0,
+   "fpr": 0.21004888136867833,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.6486486486486487,
+   "fpr": 0.03713103966911074,
+   "n_pos": 37,
+   "n": 21313
+  },
+  "run_win_thr": 0.7419354838709677,
+  "thr_event": 0.6150165884977347,
+  "thr_win": 0.6947230044242867
+ },
+ "test|IF+dac trung OR luat": {
+  "event_recall": 0.44548872180451127,
+  "event_fpr": 0.007752624962664645,
+  "win_recall": 1.0,
+  "win_fpr": 0.07962022936642225
+ },
+ "xc|IF goc|p99": {
+  "event": {
+   "roc": 0.9893555495887393,
+   "pr": 0.4898509664352302,
+   "recall": 0.6989247311827957,
+   "fpr": 0.0036824062472236435
+  },
+  "win_event_thr": {
+   "recall": 0.9230769230769231,
+   "fpr": 0.022233250620347395,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.8461538461538461,
+   "fpr": 0.005062034739454094,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_win_thr": 1.0,
+  "thr_event": 0.6646719783334794,
+  "thr_win": 0.6838456772882935
+ },
+ "xc|IF goc|p95": {
+  "event": {
+   "roc": 0.9893555495887393,
+   "pr": 0.4898509664352302,
+   "recall": 0.8924731182795699,
+   "fpr": 0.04217917571695102
+  },
+  "win_event_thr": {
+   "recall": 1.0,
+   "fpr": 0.1617866004962779,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.9230769230769231,
+   "fpr": 0.022679900744416875,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_win_thr": 1.0,
+  "thr_event": 0.624293384600422,
+  "thr_win": 0.6641901552965945
+ },
+ "xc|overlap": {
+  "both": 71,
+  "if_only": 59,
+  "rule_only": 3,
+  "neither": 53,
+  "by_scn": {
+   "s1-api-discovery": {
+    "if_only": 11,
+    "rule_only": 0,
+    "both": 24,
+    "neither": 16
+   },
+   "s2-credential-access": {
+    "if_only": 16,
+    "rule_only": 0,
+    "both": 8,
+    "neither": 8
+   },
+   "s3-exec-container": {
+    "if_only": 3,
+    "rule_only": 0,
+    "both": 26,
+    "neither": 3
+   },
+   "s4-privileged-daemonset": {
+    "if_only": 9,
+    "rule_only": 0,
+    "both": 8,
+    "neither": 14
+   },
+   "s5-valid-account-abuse": {
+    "if_only": 20,
+    "rule_only": 3,
+    "both": 5,
+    "neither": 12
+   }
+  }
+ },
+ "xc|IF + dac trung|p99": {
+  "event": {
+   "roc": 0.9854387640771266,
+   "pr": 0.28129660377572363,
+   "recall": 0.3172043010752688,
+   "fpr": 0.001298951954095528
+  },
+  "win_event_thr": {
+   "recall": 0.8461538461538461,
+   "fpr": 0.01141439205955335,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.46153846153846156,
+   "fpr": 0.0,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_win_thr": 0.5454545454545454,
+  "thr_event": 0.6793471964227835,
+  "thr_win": 0.7089609382569702
+ },
+ "xc|IF + dac trung|p95": {
+  "event": {
+   "roc": 0.9854387640771266,
+   "pr": 0.28129660377572363,
+   "recall": 0.8763440860215054,
+   "fpr": 0.03202039109482656
+  },
+  "win_event_thr": {
+   "recall": 1.0,
+   "fpr": 0.15121588089330024,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_event_thr": 1.0,
+  "win_win_thr": {
+   "recall": 0.6153846153846154,
+   "fpr": 0.0016377171215880893,
+   "n_pos": 13,
+   "n": 20163
+  },
+  "run_win_thr": 0.7272727272727273,
+  "thr_event": 0.6150165884977347,
+  "thr_win": 0.6947230044242867
+ },
+ "xc|IF+dac trung OR luat": {
+  "event_recall": 0.45161290322580644,
+  "event_fpr": 0.0016941519589972337,
+  "win_recall": 1.0,
+  "win_fpr": 0.01707196029776675
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "test|RULE|fixed": {
+  "event": {
+   "n": 305203,
+   "n_pos": 532,
+   "roc": 0.689709364295661,
+   "pr": 0.3211879659720229,
+   "recall": 0.37969924812030076,
+   "fpr": 0.0003544807349567238
+  },
+  "window": {
+   "n_windows": 21313,
+   "n_pos_windows": 37,
+   "recall": 1.0,
+   "fpr": 0.004324121075390111
+  },
+  "run": {
+   "recall": 1.0,
+   "n": 31,
+   "by_scenario": {
+    "s1-api-discovery": 1.0,
+    "s2-credential-access": 1.0,
+    "s3-exec-container": 1.0,
+    "s4-privileged-daemonset": 1.0,
+    "s5-valid-account-abuse": 1.0
+   }
+  },
+  "ev_by_scn": {
+   "s1-api-discovery": 0.47058823529411764,
+   "s2-credential-access": 0.25,
+   "s3-exec-container": 0.8125,
+   "s4-privileged-daemonset": 0.23529411764705882,
+   "s5-valid-account-abuse": 0.2
+  }
+ },
+ "test|RULE|fire": {
+  "exec_attach": [
+   0.19548872180451127,
+   8.862018373918095e-05
+  ],
+  "priv_pod": [
+   0.011278195488721804,
+   3.938674832852487e-05
+  ],
+  "rbac_wild": [
+   0.011278195488721804,
+   0.0
+  ],
+  "csr": [
+   0.02631578947368421,
+   0.0
+  ],
+  "token": [
+   0.011278195488721804,
+   0.0
+  ],
+  "secret_read": [
+   0.0,
+   0.0
+  ],
+  "discovery": [
+   0.011278195488721804,
+   0.0001312891610950829
+  ],
+  "forbid": [
+   0.32142857142857145,
+   9.51846417939351e-05
+  ]
+ },
+ "test|IF|p99": {
+  "event": {
+   "n": 305203,
+   "n_pos": 532,
+   "roc": 0.9863104520263606,
+   "pr": 0.4925390955499666,
+   "recall": 0.6353383458646616,
+   "fpr": 0.0064134755194948
+  },
+  "window": {
+   "n_windows": 21313,
+   "n_pos_windows": 37,
+   "recall": 0.8648648648648649,
+   "fpr": 0.040938146268095506
+  },
+  "run": {
+   "recall": 1.0,
+   "n": 31,
+   "by_scenario": {
+    "s1-api-discovery": 1.0,
+    "s2-credential-access": 1.0,
+    "s3-exec-container": 1.0,
+    "s4-privileged-daemonset": 1.0,
+    "s5-valid-account-abuse": 1.0
+   }
+  },
+  "ev_by_scn": {
+   "s1-api-discovery": 0.49019607843137253,
+   "s2-credential-access": 0.7410714285714286,
+   "s3-exec-container": 0.84375,
+   "s4-privileged-daemonset": 0.5,
+   "s5-valid-account-abuse": 0.6083333333333333
+  },
+  "thr": 0.6646719783334794
+ },
+ "test|IF|p95": {
+  "event": {
+   "n": 305203,
+   "n_pos": 532,
+   "roc": 0.9863104520263606,
+   "pr": 0.4925390955499666,
+   "recall": 0.8439849624060151,
+   "fpr": 0.03837582178809273
+  },
+  "window": {
+   "n_windows": 21313,
+   "n_pos_windows": 37,
+   "recall": 1.0,
+   "fpr": 0.24619289340101522
+  },
+  "run": {
+   "recall": 1.0,
+   "n": 31,
+   "by_scenario": {
+    "s1-api-discovery": 1.0,
+    "s2-credential-access": 1.0,
+    "s3-exec-container": 1.0,
+    "s4-privileged-daemonset": 1.0,
+    "s5-valid-account-abuse": 1.0
+   }
+  },
+  "ev_by_scn": {
+   "s1-api-discovery": 0.7058823529411765,
+   "s2-credential-access": 0.9553571428571429,
+   "s3-exec-container": 0.9791666666666666,
+   "s4-privileged-daemonset": 0.8333333333333334,
+   "s5-valid-account-abuse": 0.7583333333333333
+  },
+  "thr": 0.624293384600422
+ },
+ "xc|RULE|fixed": {
+  "event": {
+   "n": 326603,
+   "n_pos": 186,
+   "roc": 0.6987653763421096,
+   "pr": 0.2683655946703442,
+   "recall": 0.3978494623655914,
+   "fpr": 0.00039520000490170546
+  },
+  "window": {
+   "n_windows": 20163,
+   "n_pos_windows": 13,
+   "recall": 1.0,
+   "fpr": 0.005707196029776675
+  },
+  "run": {
+   "recall": 1.0,
+   "n": 11,
+   "by_scenario": {
+    "s1-api-discovery": 1.0,
+    "s2-credential-access": 1.0,
+    "s3-exec-container": 1.0,
+    "s4-privileged-daemonset": 1.0,
+    "s5-valid-account-abuse": 1.0
+   }
+  },
+  "ev_by_scn": {
+   "s1-api-discovery": 0.47058823529411764,
+   "s2-credential-access": 0.25,
+   "s3-exec-container": 0.8125,
+   "s4-privileged-daemonset": 0.25806451612903225,
+   "s5-valid-account-abuse": 0.2
+  }
+ },
+ "xc|RULE|fire": {
+  "exec_attach": [
+   0.1827956989247312,
+   6.739845044835287e-05
+  ],
+  "priv_pod": [
+   0.010752688172043012,
+   1.225426371788234e-05
+  ],
+  "rbac_wild": [
+   0.010752688172043012,
+   3.063565929470585e-05
+  ],
+  "csr": [
+   0.021505376344086023,
+   0.0
+  ],
+  "token": [
+   0.010752688172043012,
+   0.0
+  ],
+  "secret_read": [
+   0.0,
+   3.063565929470585e-06
+  ],
+  "discovery": [
+   0.010752688172043012,
+   0.0001439875986851175
+  ],
+  "forbid": [
+   0.34408602150537637,
+   0.00013786046682617633
+  ]
+ },
+ "xc|IF|p99": {
+  "event": {
+   "n": 326603,
+   "n_pos": 186,
+   "roc": 0.9893555495887393,
+   "pr": 0.4898509664352302,
+   "recall": 0.6989247311827957,
+   "fpr": 0.0036824062472236435
+  },
+  "window": {
+   "n_windows": 20163,
+   "n_pos_windows": 13,
+   "recall": 0.9230769230769231,
+   "fpr": 0.022233250620347395
+  },
+  "run": {
+   "recall": 1.0,
+   "n": 11,
+   "by_scenario": {
+    "s1-api-discovery": 1.0,
+    "s2-credential-access": 1.0,
+    "s3-exec-container": 1.0,
+    "s4-privileged-daemonset": 1.0,
+    "s5-valid-account-abuse": 1.0
+   }
+  },
+  "ev_by_scn": {
+   "s1-api-discovery": 0.6862745098039216,
+   "s2-credential-access": 0.75,
+   "s3-exec-container": 0.90625,
+   "s4-privileged-daemonset": 0.5483870967741935,
+   "s5-valid-account-abuse": 0.625
+  },
+  "thr": 0.6646719783334794
+ },
+ "xc|IF|p95": {
+  "event": {
+   "n": 326603,
+   "n_pos": 186,
+   "roc": 0.9893555495887393,
+   "pr": 0.4898509664352302,
+   "recall": 0.8924731182795699,
+   "fpr": 0.04217917571695102
+  },
+  "window": {
+   "n_windows": 20163,
+   "n_pos_windows": 13,
+   "recall": 1.0,
+   "fpr": 0.1617866004962779
+  },
+  "run": {
+   "recall": 1.0,
+   "n": 11,
+   "by_scenario": {
+    "s1-api-discovery": 1.0,
+    "s2-credential-access": 1.0,
+    "s3-exec-container": 1.0,
+    "s4-privileged-daemonset": 1.0,
+    "s5-valid-account-abuse": 1.0
+   }
+  },
+  "ev_by_scn": {
+   "s1-api-discovery": 0.9019607843137255,
+   "s2-credential-access": 1.0,
+   "s3-exec-container": 1.0,
+   "s4-privileged-daemonset": 0.8064516129032258,
+   "s5-valid-account-abuse": 0.775
+  },
+  "thr": 0.624293384600422
+ }
+}
